@@ -40,8 +40,7 @@ class TestGraph:
         n3 = g.new_op("add", [n1, n2], 7)
         
         dot = g.to_dot()
-        assert "digraph" in dot
-        assert "Test" in dot
+        assert "digraph test" in dot
         assert "5" in dot
         assert "2" in dot
         assert "7" in dot

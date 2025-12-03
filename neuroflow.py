@@ -100,116 +100,52 @@ class Graph:
         Args:
             detailed: If True, includes natural language descriptions
         """
-        lines = [f'digraph "{self.name.replace("_", " ").title()}" {{']
+        lines = [f'digraph {self.name} {{']
         lines.append('  rankdir=TB;')
-        lines.append('  bgcolor="#f8f9fa";')
-        lines.append('  node [fontname="Segoe UI,Arial", fontsize=11, margin=0.1];')
-        lines.append('  edge [fontname="Segoe UI,Arial", fontsize=9, color="#495057"];')
-        lines.append('  graph [splines=ortho, nodesep=0.8, ranksep=1.2];')
+        lines.append('  node [fontname="Arial"];')
+        lines.append('  edge [fontname="Arial"];')
         
-        # Human-friendly operation descriptions
-        op_descriptions = {
-            'add': ('Add', '➕', '#28a745'),
-            'sub': ('Subtract', '➖', '#dc3545'), 
-            'mul': ('Multiply', '✖️', '#fd7e14'),
-            'div': ('Divide', '➗', '#6f42c1'),
-            'pow': ('Power', '🔢', '#e83e8c'),
-            'neg': ('Negate', '➖', '#6c757d'),
-            'abs': ('Absolute', '📏', '#20c997'),
-            'floordiv': ('Floor Divide', '⬇️', '#6f42c1'),
-            'mod': ('Remainder', '📐', '#fd7e14')
+        # Simple operation symbols
+        op_symbols = {
+            'add': '+', 'sub': '-', 'mul': '*', 'div': '/', 
+            'pow': '**', 'neg': '-', 'abs': 'abs',
+            'floordiv': '//', 'mod': '%'
         }
         
-        # Format values nicely
+        # Simple value formatting
         def format_value(val):
-            if isinstance(val, float):
-                if val.is_integer():
-                    return str(int(val))
-                elif abs(val) < 0.001:
-                    return f"{val:.2e}"
-                else:
-                    return f"{val:.3f}".rstrip('0').rstrip('.')
+            if isinstance(val, float) and val.is_integer():
+                return str(int(val))
+            elif isinstance(val, float):
+                return f"{val:.3g}"
             return str(val)
-        
-        # Get human-friendly variable names
-        def get_var_name(label):
-            var_map = {
-                'arg0': 'x', 'arg1': 'y', 'arg2': 'z', 'arg3': 'w',
-                'principal': 'P', 'rate': 'r', 'time': 't', 'radius': 'R'
-            }
-            return var_map.get(label, label)
         
         for n in self.nodes:
             safe_val = format_value(n.value)
             
             if n.op == 'input':
-                var_name = get_var_name(n.label)
-                label = f"📥 INPUT\n{var_name} = {safe_val}"
-                color = '#e3f2fd'
+                label = f"{n.label}\n{safe_val}"
+                color = 'lightblue'
                 shape = 'ellipse'
-                border_color = '#1976d2'
                 
             elif n.op == 'const':
-                # Special handling for common constants
-                if abs(float(n.value) - 3.14159) < 0.001:
-                    label = f"🥧 π\n≈ {safe_val}"
-                elif n.value == 2:
-                    label = f"2️⃣ TWO\n{safe_val}"
-                else:
-                    label = f"📌 CONSTANT\n{safe_val}"
-                color = '#f3e5f5'
+                label = safe_val
+                color = 'lightgray' 
                 shape = 'box'
-                border_color = '#7b1fa2'
                 
             else:
-                op_name, op_emoji, op_color = op_descriptions.get(n.op, (n.op.upper(), '⚙️', '#6c757d'))
-                
-                # Create step-by-step description
-                if len(n.parents) == 2:
-                    left_val = format_value(n.parents[0].value)
-                    right_val = format_value(n.parents[1].value)
-                    step_desc = f"{left_val} {op_descriptions[n.op][1]} {right_val}"
-                elif len(n.parents) == 1:
-                    step_desc = f"{op_descriptions[n.op][1]} {format_value(n.parents[0].value)}"
-                else:
-                    step_desc = op_name
-                
-                label = f"{op_emoji} {op_name.upper()}\n{step_desc}\n= {safe_val}"
-                color = '#fff3cd'
-                shape = 'diamond'
-                border_color = op_color
+                op_symbol = op_symbols.get(n.op, n.op)
+                label = f"{op_symbol}\n{safe_val}"
+                color = 'white'
+                shape = 'box'
             
-            lines.append(f'  {n.id} [label="{self._escape_dot_string(label)}", fillcolor="{color}", color="{border_color}", shape={shape}, style="rounded,filled", penwidth=2];')
+            lines.append(f'  {n.id} [label="{self._escape_dot_string(label)}", fillcolor={color}, shape={shape}, style=filled];')
         
-        # Enhanced edges with meaningful descriptions
+        # Simple edges
         for s, t in self.edges:
-            source_node = next(node for node in self.nodes if node.id == s)
-            target_node = next(node for node in self.nodes if node.id == t)
-            
-            # Add descriptive edge labels
-            if detailed:
-                val = format_value(source_node.value)
-                if source_node.op == 'input':
-                    edge_label = f'[label="  {val}  ", fontcolor="#1976d2", fontweight="bold"]'
-                elif source_node.op == 'const':
-                    edge_label = f'[label="  {val}  ", fontcolor="#7b1fa2"]'
-                else:
-                    edge_label = f'[label="  {val}  ", fontcolor="#495057"]'
-                lines.append(f"  {s} -> {t} {edge_label};")
-            else:
-                lines.append(f"  {s} -> {t};")
+            lines.append(f"  {s} -> {t};")
         
-        # Add a title and legend
-        lines.append('')
-        lines.append('  // Legend')
-        lines.append('  subgraph cluster_legend {')
-        lines.append('    label="📊 Computation Flow";')
-        lines.append('    fontsize=14;')
-        lines.append('    fontname="Segoe UI,Arial";')
-        lines.append('    style=dashed;')
-        lines.append('    color="#6c757d";')
-        lines.append('    legend [label="📥 Inputs → ⚙️ Operations → 📤 Result", shape=note, fillcolor="#e9ecef", style=filled];')
-        lines.append('  }')
+
         
         lines.append("}")
         return "\n".join(lines)
