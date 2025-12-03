@@ -61,19 +61,19 @@ graph.save_dot("my_calculation.dot")
 > *"Finally, I can SEE what my code is thinking!"* - Every Developer Ever
 
 ### 💰 **Compound Interest** - Watch Your Money Grow!
-![Compound Interest Graph](images/compound.png)
+![Compound Interest Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/compound.png)
 *Every step from $1000 → $1259.71 visualized with emojis and colors*
 
 ### 📐 **Distance Formula** - Geometry Made Visual
-![Distance Formula Graph](images/distance.png)
+![Distance Formula Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/distance.png)
 *See Pythagorean theorem in action: 3² + 4² = 5²*
 
 ### 🔢 **Quadratic Formula** - Algebra Comes Alive
-![Quadratic Formula Graph](images/quadratic.png)
+![Quadratic Formula Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/quadratic.png)
 *Watch the discriminant calculation unfold step-by-step*
 
 ### 🧠 **Neural Network** - AI Demystified
-![Neural Activation Graph](images/Nueral.png)
+![Neural Activation Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/Nueral.png)
 *See how artificial neurons actually "think"*
 
 ## 🎮 Interactive Demo - Try It Now!
