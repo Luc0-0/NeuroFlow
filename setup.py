@@ -6,7 +6,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="neuroflow",
+    name="neuroflow-viz",
     version="0.2.0",
     author="Nipun Sujesh",
     author_email="your.email@example.com",

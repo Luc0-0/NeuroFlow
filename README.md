@@ -1,6 +1,6 @@
 # NeuroFlow 🧠✨
 
-[![PyPI version](https://badge.fury.io/py/neuroflow.svg)](https://badge.fury.io/py/neuroflow)
+[![PyPI version](https://badge.fury.io/py/neuroflow-viz.svg)](https://badge.fury.io/py/neuroflow-viz)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -29,7 +29,7 @@
 ## 🚀 Get Started in 30 Seconds
 
 ```bash
-pip install neuroflow
+pip install neuroflow-viz
 ```
 
 **That's it!** No complex setup, no heavy dependencies. Just pure Python magic! ✨
@@ -244,7 +244,7 @@ except ZeroDivisionError as e:
 ## 🎉 Ready to Transform Your Code?
 
 ```bash
-pip install neuroflow
+pip install neuroflow-viz
 ```
 
 **In 30 seconds, you'll be creating beautiful visualizations that make complex math crystal clear!**
