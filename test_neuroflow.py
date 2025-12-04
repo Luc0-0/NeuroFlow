@@ -6,7 +6,7 @@ Test suite for NeuroFlow dataflow tracer.
 import pytest
 import tempfile
 import os
-from neuroflow import trace, Graph, TracedValue, Node, visualize_graph
+from neuroflow import trace, Graph, TracedValue, Node, visualize
 
 
 class TestGraph:
@@ -18,8 +18,8 @@ class TestGraph:
 
     def test_node_id_generation(self):
         g = Graph()
-        n1 = g.new_const(1)
-        n2 = g.new_const(2)
+        n1 = g.const(1)
+        n2 = g.const(2)
         assert n1.id != n2.id
         assert n1.id == 1
         assert n2.id == 2
@@ -27,20 +27,20 @@ class TestGraph:
     def test_multiple_graphs_independent_ids(self):
         g1 = Graph("g1")
         g2 = Graph("g2")
-        n1 = g1.new_const(1)
-        n2 = g2.new_const(1)
+        n1 = g1.const(1)
+        n2 = g2.const(1)
         # Each graph has its own counter
         assert n1.id == 1
         assert n2.id == 1
 
     def test_dot_export(self):
         g = Graph("test")
-        n1 = g.new_input("x", 5)
-        n2 = g.new_const(2)
-        n3 = g.new_op("add", [n1, n2], 7)
+        n1 = g.input("x", 5)
+        n2 = g.const(2)
+        n3 = g.op("add", [n1, n2], 7)
         
         dot = g.to_dot()
-        assert "digraph test" in dot
+        assert 'digraph "test"' in dot
         assert "5" in dot
         assert "2" in dot
         assert "7" in dot
@@ -48,14 +48,14 @@ class TestGraph:
     def test_dot_string_escaping(self):
         g = Graph("test")
         # Test special characters
-        n1 = g.new_input('test"quote', 'value\nwith\nnewlines')
+        n1 = g.input('test"quote', 'value\nwith\nnewlines')
         dot = g.to_dot()
         assert 'test\\"quote' in dot
         assert 'value\\nwith\\nnewlines' in dot
 
     def test_save_dot_file(self):
         g = Graph("test")
-        g.new_const(42)
+        g.const(42)
         
         with tempfile.NamedTemporaryFile(mode='w', suffix='.dot', delete=False) as f:
             temp_path = f.name
@@ -73,8 +73,8 @@ class TestGraph:
 class TestTracedValue:
     def test_basic_arithmetic(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(5))
-        b = TracedValue(g, g.new_const(3))
+        a = TracedValue(g, g.const(5))
+        b = TracedValue(g, g.const(3))
         
         c = a + b
         assert c.value == 8
@@ -82,7 +82,7 @@ class TestTracedValue:
 
     def test_mixed_arithmetic(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(10))
+        a = TracedValue(g, g.const(10))
         
         # TracedValue + int
         b = a + 5
@@ -94,15 +94,15 @@ class TestTracedValue:
 
     def test_division_by_zero(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(10))
-        b = TracedValue(g, g.new_const(0))
+        a = TracedValue(g, g.const(10))
+        b = TracedValue(g, g.const(0))
         
         with pytest.raises((ZeroDivisionError, ArithmeticError)):
             a / b
 
     def test_invalid_type_arithmetic(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(5))
+        a = TracedValue(g, g.const(5))
         
         with pytest.raises(TypeError):
             a + "string"
@@ -112,7 +112,7 @@ class TestTracedValue:
 
     def test_unary_operations(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(-5))
+        a = TracedValue(g, g.const(-5))
         
         neg_a = -a
         assert neg_a.value == 5
@@ -122,8 +122,8 @@ class TestTracedValue:
 
     def test_comparison_operations(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(5))
-        b = TracedValue(g, g.new_const(3))
+        a = TracedValue(g, g.const(5))
+        b = TracedValue(g, g.const(3))
         
         assert a > b
         assert b < a
@@ -133,16 +133,16 @@ class TestTracedValue:
 
     def test_power_operation(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(2))
-        b = TracedValue(g, g.new_const(3))
+        a = TracedValue(g, g.const(2))
+        b = TracedValue(g, g.const(3))
         
         c = a ** b
         assert c.value == 8
 
     def test_floor_division_and_modulo(self):
         g = Graph()
-        a = TracedValue(g, g.new_const(17))
-        b = TracedValue(g, g.new_const(5))
+        a = TracedValue(g, g.const(17))
+        b = TracedValue(g, g.const(5))
         
         c = a // b
         assert c.value == 3
@@ -219,13 +219,13 @@ class TestErrorHandling:
         from neuroflow import _unwrap
         
         g = Graph()
-        traced_val = TracedValue(g, g.new_const(42))
+        traced_val = TracedValue(g, g.const(42))
         
         result = _unwrap(traced_val)
         assert result == 42
         
         # Test with containers
-        traced_list = [traced_val, TracedValue(g, g.new_const(10))]
+        traced_list = [traced_val, TracedValue(g, g.const(10))]
         result_list = _unwrap(traced_list)
         assert result_list == [42, 10]
 
@@ -233,21 +233,21 @@ class TestErrorHandling:
 class TestUtilityFunctions:
     def test_visualize_graph(self):
         g = Graph("test")
-        g.new_const(42)
+        g.const(42)
         
-        dot_str = visualize_graph(g)
+        dot_str = visualize(g)
         assert "digraph" in dot_str
         assert "42" in dot_str
 
     def test_visualize_graph_with_file(self):
         g = Graph("test")
-        g.new_const(42)
+        g.const(42)
         
         with tempfile.NamedTemporaryFile(mode='w', suffix='.dot', delete=False) as f:
             temp_path = f.name
         
         try:
-            dot_str = visualize_graph(g, temp_path)
+            dot_str = visualize(g, temp_path)
             assert os.path.exists(temp_path)
             
             with open(temp_path, 'r', encoding='utf-8') as f:
