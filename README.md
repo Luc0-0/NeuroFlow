@@ -1,4 +1,4 @@
-# NeuroFlow 🧠✨
+# NeuroFlow 
 
 [![PyPI version](https://badge.fury.io/py/neuroflow-viz.svg)](https://badge.fury.io/py/neuroflow-viz)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
@@ -27,14 +27,14 @@ graph.save_dot("interest.dot")  # Visualize at https://dreampuf.github.io/Graphv
 
 ## Features
 
-- **🎯 One-line integration** - Just add `@trace` decorator
-- **📊 Visual dataflow graphs** - See exactly how values flow through calculations
-- **🎨 Human-friendly output** - Emojis, colors, and clear step-by-step visualization
-- **🔧 Multiple export formats** - DOT files for Graphviz rendering
-- **⚡ Lightweight** - No heavy dependencies, pure Python
-- **🔒 Production ready** - Thread-safe, type-safe, comprehensive test suite
-- **📚 Educational** - Perfect for teaching algorithms and debugging math
-- **🧮 Comprehensive** - Supports arithmetic, comparisons, and nested data structures
+- ** One-line integration** - Just add `@trace` decorator
+- ** Visual dataflow graphs** - See exactly how values flow through calculations
+- ** Human-friendly output** - Emojis, colors, and clear step-by-step visualization
+- ** Multiple export formats** - DOT files for Graphviz rendering
+- ** Lightweight** - No heavy dependencies, pure Python
+- ** Production ready** - Thread-safe, type-safe, comprehensive test suite
+- ** Educational** - Perfect for teaching algorithms and debugging math
+- ** Comprehensive** - Supports arithmetic, comparisons, and nested data structures
 
 ## What It Does
 
@@ -52,19 +52,19 @@ NeuroFlow traces arithmetic operations in your Python functions and creates visu
 
 NeuroFlow generates clean, readable computational graphs:
 
-### 💰 **Compound Interest** - Watch Your Money Grow!
+###  **Compound Interest** - Watch Your Money Grow!
 ![Compound Interest Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/compound.png)
 *Every step from $1000 → $1259.71 visualized with emojis and colors*
 
-### 📐 **Distance Formula** - Geometry Made Visual
+###  **Distance Formula** - Geometry Made Visual
 ![Distance Formula Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/distance.png)
 *See Pythagorean theorem in action: 3² + 4² = 5²*
 
-### 🔢 **Quadratic Formula** - Algebra Comes Alive
+###  **Quadratic Formula** - Algebra Comes Alive
 ![Quadratic Formula Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/quadratic.png)
 *Watch the discriminant calculation unfold step-by-step*
 
-### 🧠 **Neural Network** - AI Demystified
+### **Neural Network** - AI Demystified
 ![Neural Activation Graph](https://raw.githubusercontent.com/Luc0-0/NeuroFlow/main/images/Nueral.png)
 *See how artificial neurons actually "think"*
 
@@ -210,21 +210,21 @@ dot_string = visualize_graph(graph, "output.dot")
 
 ## Supported Operations
 
-### ✅ Fully Supported
+### Fully Supported
 - **Arithmetic**: `+`, `-`, `*`, `/`, `//`, `%`, `**`
 - **Unary**: `-x`, `abs(x)`
 - **Comparisons**: `==`, `<`, `<=`, `>`, `>=` (return regular bools)
 - **Data types**: `int`, `float`, `complex`, `bool`
 - **Containers**: `list`, `tuple`, `dict` (recursive tracing)
 
-### ⚠️ Limitations
+###  Limitations
 - **Control flow**: `if`, `for`, `while` statements are not traced
 - **Function calls**: Only arithmetic within the decorated function is captured
 - **Object methods**: Method calls on custom objects are not traced
 - **Built-in functions**: `len()`, `max()`, `min()` etc. are not traced
 - **String operations**: String manipulation is not supported
 
-### 🔄 Coming Soon
+###  Coming Soon
 - Control flow visualization
 - Function call tracing
 - Custom object support
@@ -267,17 +267,17 @@ except ZeroDivisionError as e:
 
 We welcome contributions! Here's how you can help:
 
-### 🐛 Bug Reports
+###  Bug Reports
 - Open an issue with a minimal reproduction case
 - Include Python version and NeuroFlow version
 - Describe expected vs actual behavior
 
-### 💡 Feature Requests
+###  Feature Requests
 - Check existing issues first
 - Describe the use case and expected behavior
 - Consider contributing a PR!
 
-### 🔧 Development
+###  Development
 ```bash
 git clone https://github.com/Luc0-0/NeuroFlow.git
 cd NeuroFlow
@@ -285,7 +285,7 @@ pip install -e .[dev]  # Install in development mode
 python -m pytest       # Run tests
 ```
 
-### 📋 Roadmap
+###  Roadmap
 - [ ] Control flow visualization (if/for/while)
 - [ ] Function call tracing
 - [ ] Interactive web viewer
@@ -293,11 +293,11 @@ python -m pytest       # Run tests
 - [ ] Performance optimizations
 - [ ] More export formats (JSON, XML)
 
-### 🤝 Community
-- ⭐ Star the repo if you find it useful
-- 🐦 Share on social media
-- 📝 Write blog posts or tutorials
-- 🗣️ Present at meetups or conferences
+###  Community
+-  Star the repo if you find it useful
+-  Share on social media
+-  Write blog posts or tutorials
+-  Present at meetups or conferences
 
 ## Installation & Documentation
 
@@ -329,4 +329,4 @@ If you use NeuroFlow in academic work, please cite:
 
 ---
 
-**Made with ❤️ by [Nipun Sujesh](https://github.com/Luc0-0)**
+ **by [Nipun Sujesh](https://github.com/Luc0-0)**
